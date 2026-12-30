@@ -5,7 +5,7 @@ São dois programas:
 - **`VITube.asi`** roda dentro do jogo. Cria a estação, desenha o app no celular e lê o controle.
 - **`VITube.exe`**, o tocador, roda à parte. Abre o YouTube Music em um WebView2, o navegador do Edge. Se ele falhar, o jogo continua.
 
-Os dois conversam por memória compartilhada (`src/ponte.h`). Nada do que o mod muda fica gravado nos arquivos do jogo.
+Os dois conversam por memória compartilhada (`src/ponte.h`). No Linux, o lugar do `VITube.exe` é do `linux/vitube.py`, que usa o navegador da pessoa e conversa por uma conexão local (`src/linux.cpp`); veja o [guia](LINUX.md). Nada do que o mod muda fica gravado nos arquivos do jogo.
 
 ## Música
 

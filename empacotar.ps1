@@ -16,6 +16,12 @@ $lista = [ordered]@{
     'VITube\TUTORIAL.md'                      = Join-Path $PSScriptRoot 'docs\TUTORIAL.md'
     'VITube\LICENSE'                          = Join-Path $PSScriptRoot 'LICENSE'
     'VITube\AVISOS-DE-TERCEIROS.md'           = Join-Path $PSScriptRoot 'AVISOS-DE-TERCEIROS.md'
+    'VITube\linux\vitube.py'                 = Join-Path $PSScriptRoot 'linux\vitube.py'
+    'VITube\linux\LINUX.md'                  = Join-Path $PSScriptRoot 'docs\LINUX.md'
+    'VITube\linux\leitor.h'                  = Join-Path $PSScriptRoot 'src\leitor.h'
+    'VITube\linux\efeito.h'                  = Join-Path $PSScriptRoot 'src\efeito.h'
+    'VITube\linux\relato.h'                  = Join-Path $PSScriptRoot 'src\relato.h'
+    'VITube\linux\site.html'                 = Join-Path $PSScriptRoot 'src\site.html'
     'loose\VITube\stream\wamana_vitube.ztd'  = Join-Path $PSScriptRoot 'icone\stream\wamana_vitube.ztd'
 }
 foreach ($destino in $lista.Keys) {

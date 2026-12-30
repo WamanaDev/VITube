@@ -13,7 +13,8 @@ enum Pedido : LONG {
     PEDIDO_PAUSAR, PEDIDO_BUSCAR, PEDIDO_INICIO, PEDIDO_BIBLIOTECA,
     PEDIDO_LETRA = 0x10000,  // mais o codigo UTF-16 da letra; 8 apaga, 13 confirma, 27 sai do campo
 };
-enum Estado : LONG { ESTADO_ABRINDO, ESTADO_ERRO, ESTADO_PAUSADO, ESTADO_TOCANDO, ESTADO_SEM_MUSICA };
+enum Estado : LONG { ESTADO_ABRINDO, ESTADO_ERRO, ESTADO_PAUSADO, ESTADO_TOCANDO, ESTADO_SEM_MUSICA,
+                     ESTADO_SEM_NAVEGADOR };  // o ultimo so no Linux
 
 static constexpr int TELA_L = 512, TELA_A = 960;  // a tela do app, em pixels
 static constexpr int QR_LADO = 33;

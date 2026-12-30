@@ -1,5 +1,10 @@
 # Mudanças
 
+## 0.0.3 (em teste)
+
+- Linux, em teste: o mod percebe em que sistema está e, com Proton, usa um tocador próprio com o Chrome ou o Chromium da pessoa. Veja o [guia](docs/LINUX.md).
+- No Windows nada muda no uso.
+
 ## 0.0.2 (30/12/2026)
 
 - Rádios do cenário, como o da casa, agora tocam, com som ambiente: distância, lado, timbre de caixa pequena e eco.

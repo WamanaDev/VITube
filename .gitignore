@@ -7,3 +7,6 @@ perfil/
 *.ini
 *.log
 EBWebView/
+chave.txt
+ajustes.json
+__pycache__/

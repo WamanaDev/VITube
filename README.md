@@ -24,6 +24,7 @@ O som sai do site oficial do YouTube Music, aberto em segundo plano no seu PC. O
 | O quê | Detalhe |
 |---|---|
 | Windows 10 ou 11, 64 bits | Testado no Windows 11 |
+| Ou Linux, com Proton | **Em teste.** Usa o Chrome ou o Chromium no lugar do WebView2. Siga o [guia do Linux](docs/LINUX.md) |
 | GTA VI no PC com mods | Testado no VODKA-Continued. O mod não inclui nem fornece o jogo |
 | [ViceHook](https://github.com/0x000NULL/vicehook/releases) | 0.27.0 ou mais novo. Testado na 0.38.0 |
 | [Kerosene](https://github.com/ACDevkit/Kerosene/releases) | Recomendado. Dá o menu F4 e é o que segura os botões do controle de PlayStation por Bluetooth. Testado na 0.15.5-alpha |
@@ -41,7 +42,7 @@ Consumo medido fora do jogo: cerca de 600 MB de memória, 7,5% de um núcleo do 
 4. Abra `mods\VITube\VITube.exe`, entre na sua conta e feche a janela.
 5. Abra o jogo, entre em um carro e escolha **VITube** na roda de rádios.
 
-O passo a passo completo está no [tutorial](docs/TUTORIAL.md).
+O passo a passo completo está no [tutorial](docs/TUTORIAL.md). No Linux, a instalação é [esta](docs/LINUX.md).
 
 ## Controles
 
@@ -61,6 +62,7 @@ Os atalhos só valem com a estação VITube ligada. A pé, com o fone, use o app
 ## Limites desta versão
 
 - Nos rádios do cenário, as paredes ainda não abafam o som.
+- No Linux, ainda não foi testado dentro do jogo.
 - Foi testado em um único PC e com controle de PlayStation 4. Outros controles compatíveis com o ViceHook devem funcionar, mas não foram testados.
 - O YouTube pode mudar o site e quebrar alguma parte do app até o mod ser atualizado.
 

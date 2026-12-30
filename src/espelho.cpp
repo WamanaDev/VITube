@@ -1,5 +1,5 @@
 #include "espelho.h"
-#include <wincodec.h>
+#include "imagem.h"
 #include <wincrypt.h>
 #include <wrl.h>
 #include <cstdio>
@@ -11,35 +11,12 @@ static constexpr ULONGLONG ENTRE_IMAGENS_MS = 100;
 
 static ComPtr<ICoreWebView2> g_pagina;
 static Ponte* g_ponte;
-static ComPtr<IWICImagingFactory> g_wic;
 static bool g_ligado;
 static std::wstring g_nova;    // a imagem mais nova, em base64, ainda nao usada
 static ULONGLONG g_usadaEm;
 
 static void cdp(const wchar_t* metodo, const std::wstring& parametros = L"{}") {
     if (g_pagina) g_pagina->CallDevToolsProtocolMethod(metodo, parametros.c_str(), nullptr);
-}
-
-static bool decodificar(const std::string& jpeg) {
-    if (!g_wic && FAILED(CoCreateInstance(CLSID_WICImagingFactory, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&g_wic)))) return false;
-    ComPtr<IWICStream> fluxo;
-    ComPtr<IWICBitmapDecoder> leitor;
-    ComPtr<IWICBitmapFrameDecode> imagem;
-    ComPtr<IWICBitmapScaler> escala;
-    ComPtr<IWICFormatConverter> cores;
-    if (FAILED(g_wic->CreateStream(&fluxo)) ||
-        FAILED(fluxo->InitializeFromMemory(reinterpret_cast<BYTE*>(const_cast<char*>(jpeg.data())), static_cast<DWORD>(jpeg.size()))) ||
-        FAILED(g_wic->CreateDecoderFromStream(fluxo.Get(), nullptr, WICDecodeMetadataCacheOnDemand, &leitor)) || FAILED(leitor->GetFrame(0, &imagem)) ||
-        FAILED(g_wic->CreateBitmapScaler(&escala)) || FAILED(escala->Initialize(imagem.Get(), TELA_L, TELA_A, WICBitmapInterpolationModeLinear)) ||
-        FAILED(g_wic->CreateFormatConverter(&cores)) ||
-        FAILED(cores->Initialize(escala.Get(), GUID_WICPixelFormat32bppPBGRA, WICBitmapDitherTypeNone, nullptr, 0, WICBitmapPaletteTypeCustom)))
-        return false;
-    static std::vector<uint32_t> px(TELA_L * TELA_A);
-    if (FAILED(cores->CopyPixels(nullptr, TELA_L * 4, TELA_L * TELA_A * 4, reinterpret_cast<BYTE*>(px.data())))) return false;
-    InterlockedIncrement(&g_ponte->serieTela);
-    memcpy(g_ponte->tela, px.data(), sizeof g_ponte->tela);
-    InterlockedIncrement(&g_ponte->serieTela);
-    return true;
 }
 
 static void imagemChegou(const std::wstring& json) {
@@ -100,7 +77,7 @@ void tiqueEspelho() {
     if (!CryptStringToBinaryW(b64.c_str(), letras, CRYPT_STRING_BASE64, nullptr, &n, nullptr, nullptr)) return;
     std::string jpeg(n, '\0');
     if (!CryptStringToBinaryW(b64.c_str(), letras, CRYPT_STRING_BASE64, reinterpret_cast<BYTE*>(jpeg.data()), &n, nullptr, nullptr)) return;
-    if (g_ponte->app) decodificar(jpeg);
+    if (g_ponte->app) desenharTela(jpeg, g_ponte);
 }
 
 void tecla(const char* nome, int codigo) {

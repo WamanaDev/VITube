@@ -1,5 +1,7 @@
 # Problemas comuns
 
+No Linux, veja o [guia do Linux](LINUX.md#problemas-comuns).
+
 | O que acontece | O que fazer |
 |---|---|
 | A estação não aparece na roda | Confira se `VITube.asi` está na mesma pasta do `ViceHook.dll` e se o ViceHook é 0.27.0 ou mais novo |

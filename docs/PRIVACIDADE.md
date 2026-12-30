@@ -15,6 +15,12 @@ Tudo fica em `%LOCALAPPDATA%\RadioYouTube`, fora da pasta do jogo:
 
 O arquivo de download não contém nenhum desses itens. Eles são criados no seu PC quando você usa o mod.
 
+### No Linux
+
+O login e os ajustes ficam em `~/.local/share/vitube`. Com navegador em Flatpak ou Snap, o login fica na pasta de dados desse navegador, em uma pasta `vitube`. A chave que liga o jogo ao tocador é `mods/VITube/linux/chave.txt`. Nunca compartilhe esses itens.
+
+O navegador do VITube guarda o login sem usar o chaveiro do sistema: quem tiver acesso à sua conta de usuário no computador consegue ler a pasta. Para sair e apagar tudo, rode `python3 vitube.py --remover --apagar-login`.
+
 ## Login
 
 A senha é digitada na página do Google. O mod não lê senhas nem cookies. Para sair, use a opção da própria página do YouTube Music ou apague a pasta `perfil` com o jogo fechado.

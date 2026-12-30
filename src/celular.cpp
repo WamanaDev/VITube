@@ -1,5 +1,6 @@
 #include "ombros.h"
 #include "celular.h"
+#include "linux.h"
 #include <atomic>
 #include <cstdio>
 #include <cstring>
@@ -307,7 +308,7 @@ static void desenharQrNoApp(int estado) {
         }
         if (textura >= 0) drawImage(textura, (1.f - L) / 2, 0.245f, L, A, 1.f);
         drawText("Use o mesmo Wi-Fi do PC.", 0.5f, 0.71f, 0.027f, 0xB9ADD9FF, 1);
-        drawText("Se o Windows perguntar, permita.", 0.5f, 0.75f, 0.027f, 0xB9ADD9FF, 1);
+        drawText(noLinux() ? "Não abriu? Veja o firewall." : "Se o Windows perguntar, permita.", 0.5f, 0.75f, 0.027f, 0xB9ADD9FF, 1);
     }
     drawText("Círculo fecha", 0.5f, 0.86f, 0.030f, 0xFFCF87FF, 1);
 }
@@ -334,7 +335,7 @@ static int telaDoApp(bool ligada) {
     if (g_ponte->login != g_loginVisto) g_loginVisto = g_ponte->login, g_loginAte = GetTickCount64() + DICA_MS;
     const int qr = qrNoCelular();
     const int aviso = qr ? 20000 + qr
-                      : !vivo() || !serie ? (g_ponte->estado == ESTADO_ERRO ? 1 : 2)
+                      : !vivo() || !serie ? (faltaPrepararLinux() ? 8 : g_ponte->estado == ESTADO_SEM_NAVEGADOR ? 9 : g_ponte->estado == ESTADO_ERRO ? 1 : 2)
                       : tecladoAberto() ? 100 + g_teclado.linha * Teclado::MAX + g_teclado.coluna
                       : appEditando() ? (g_controle ? 6 : 3)
                       : !g_painel && GetTickCount64() < g_faixaAte ? -10 * static_cast<int>(g_faixa <= Ombros::MAIS ? g_ponte->volume : 0) - g_faixa
@@ -348,9 +349,9 @@ static int telaDoApp(bool ligada) {
     drawRect(0.f, 0.f, 1.f, 1.f, 0x0F0F0FFF);
     if (qr) {
         desenharQrNoApp(qr);
-    } else if (aviso == 1 || aviso == 2) {
+    } else if (aviso == 1 || aviso == 2 || aviso == 8 || aviso == 9) {
         drawText("VITube", 0.5f, 0.40f, 0.045f, 0xFFFFFFFF, 1);
-        drawText(aviso == 1 ? "Não abriu. Confira a internet." : "Abrindo...", 0.5f, 0.48f, 0.028f, 0xC8C8C8FF, 1);
+        drawText(aviso == 1 ? "Não abriu. Confira a internet." : aviso == 8 ? "Rode o vitube.py uma vez." : aviso == 9 ? "Instale Chrome ou Chromium." : "Abrindo...", 0.5f, 0.48f, 0.028f, 0xC8C8C8FF, 1);
     } else if (texturas[vez] >= 0) {
         drawImage(texturas[vez], 0.f, TOPO, 1.f, static_cast<float>(TELA_A) / 1024.f, 1.f);
     }

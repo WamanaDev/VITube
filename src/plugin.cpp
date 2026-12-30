@@ -21,10 +21,11 @@
 #include "atalho.h"
 #include "icone.h"
 #include "ponte.h"
+#include "linux.h"
 
 #define MOD_ID "wamana.radioyoutube"  // nunca muda: o Kerosene guarda os ajustes por ele
 #define MOD_NAME "VITube"
-#define MOD_VERSION "0.0.2"
+#define MOD_VERSION "0.0.3"
 
 static constexpr ULONGLONG CARTAO_MS = 6000;
 static constexpr ULONGLONG TOCADOR_SUMIDO_MS = 5000;
@@ -85,7 +86,9 @@ static bool tocadorVivo() {
     return b && static_cast<LONG64>(GetTickCount64()) - b < static_cast<LONG64>(TOCADOR_SUMIDO_MS);
 }
 
+// No Windows abre o VITube.exe; no Linux chama o tocador de la.
 static void garantirTocador() {
+    if (noLinux()) return quererTocadorLinux();
     static ULONGLONG ultima;
     static int aberturas;
     if (!g_ponte || tocadorVivo() || aberturas >= MAX_ABERTURAS) return;
@@ -468,7 +471,9 @@ static void cartao(bool ligada) {
         return;
     }
     if (agora >= ate) return;
-    if (estado == ESTADO_SEM_MUSICA) desenharCartao("Nenhuma música escolhida", "Escolha no app VITube do celular");
+    if (faltaPrepararLinux() && !tocadorVivo()) desenharCartao("Falta preparar o VITube", "Rode o vitube.py uma vez no Linux");
+    else if (estado == ESTADO_SEM_NAVEGADOR) desenharCartao("Falta um navegador", "Instale o Chrome ou o Chromium");
+    else if (estado == ESTADO_SEM_MUSICA) desenharCartao("Nenhuma música escolhida", "Escolha no app VITube do celular");
     else if (estado == ESTADO_ERRO) desenharCartao("O YouTube Music não abriu", "Confira a internet e tente de novo");
     else desenharCartao("Abrindo o YouTube Music...", "A primeira vez demora alguns segundos");
 }
@@ -542,6 +547,7 @@ static void aoDescarregar() {
     keyboardHandlerUnregister(aoTeclarVolume);
     InterlockedExchange(&g_ligada, 0);
     encerrarCelular();
+    encerrarLinux();
     if (g_ponte) InterlockedExchange(&g_ponte->tocar, 0);
     if (g_sintonizada) radioStationTune(0);
     if (g_estacao) radioStationRemove(g_estacao);
@@ -598,6 +604,10 @@ static void scriptMain() {
     if (g_estacao) g_registro.abrir(g_estacao);
     if (g_estacao && !nativeWatch(ESTACAO_DE, aoPerguntarEstacao)) logLine("[VITube] sem os radios do cenario");
     iniciarCelular(g_modulo, g_ponte);
+    if (noLinux()) {
+        logLine("[VITube] sistema: Linux");
+        iniciarLinux(g_ponte, pasta + L"VITube\\linux\\", [](const char* t) { logLine(t); });
+    }
     keyboardHandlerRegister(aoTeclarVolume);
     for (const int vk : {VK_PRIOR, VK_NEXT}) inputClaim(g_modulo, MOD_NAME, &vk, 1, vk == VK_PRIOR ? "VITube: aumentar volume" : "VITube: diminuir volume");
     if (g_estacao) logLine(radioStationIcon(g_estacao, ICONE_NOME) ? "[VITube] icone posto na roda" : "[VITube] icone NAO posto na roda");

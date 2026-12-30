@@ -15,10 +15,10 @@ set(VICEHOOK_SDK "${CMAKE_SOURCE_DIR}/deps/vicehook/SDK" CACHE PATH "ViceHook SD
 # Kerosene's addon interface: a single header, so the mod has its page in the Kerosene menu.
 set(KEROSENE_ADDON "${CMAKE_SOURCE_DIR}/terceiros/kerosene-addon-1.3" CACHE PATH "Folder with kerosene_addon.h")
 
-add_library(VITube SHARED src/plugin.cpp src/celular.cpp)
+add_library(VITube SHARED src/plugin.cpp src/celular.cpp src/linux.cpp)
 set_target_properties(VITube PROPERTIES SUFFIX ".asi")
 target_include_directories(VITube PRIVATE "${VICEHOOK_SDK}/inc" "${KEROSENE_ADDON}")
-target_link_libraries(VITube PRIVATE "${VICEHOOK_SDK}/lib/ViceHook.lib")
+target_link_libraries(VITube PRIVATE "${VICEHOOK_SDK}/lib/ViceHook.lib" ws2_32 ole32 windowscodecs)
 target_compile_definitions(VITube PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
 target_compile_options(VITube PRIVATE /W4 /WX /utf-8)
 
@@ -47,3 +47,10 @@ foreach(t atalho motor ambiente ombros)
   target_compile_options(teste_${t} PRIVATE /utf-8)
   add_test(NAME ${t} COMMAND teste_${t})
 endforeach()
+
+# O lado do mod na conversa com o tocador do Linux, sem o jogo. Usado pelos testes de testes/linux.
+add_executable(ponte_teste testes/linux/ponte_teste.cpp src/linux.cpp)
+target_include_directories(ponte_teste PRIVATE src)
+target_link_libraries(ponte_teste PRIVATE ws2_32 ole32 windowscodecs)
+target_compile_definitions(ponte_teste PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
+target_compile_options(ponte_teste PRIVATE /W4 /WX /utf-8)
