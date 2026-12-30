@@ -1,0 +1,16 @@
+name: Ideia
+description: Sugerir algo novo ou uma melhoria
+labels: [enhancement]
+body:
+  - type: textarea
+    id: ideia
+    attributes:
+      label: A ideia
+      description: O que você gostaria de fazer no jogo e como imagina que funcione, de preferência no controle.
+    validations:
+      required: true
+  - type: dropdown
+    id: ajuda
+    attributes:
+      label: Você quer ajudar a fazer?
+      options: [Só sugerir, Posso testar, Posso programar]

@@ -63,6 +63,10 @@ Os atalhos só valem com a estação VITube ligada. Um toque curto no círculo c
 
 [Como compilar](docs/COMPILAR.md) · [Como funciona](docs/COMO-FUNCIONA.md) · [Mudanças de cada versão](CHANGELOG.md)
 
+## Participar
+
+Leia [como participar](CONTRIBUTING.md) antes de abrir uma issue ou um pull request. Falhas de segurança vão pelo [canal privado](SECURITY.md). Forks são permitidos; as regras estão no mesmo guia.
+
 ## Licença e avisos
 
 Código sob a [licença MIT](LICENSE). Os componentes de outros autores estão em [AVISOS-DE-TERCEIROS.md](AVISOS-DE-TERCEIROS.md).

@@ -28,4 +28,4 @@ A senha é digitada na página do Google. O mod não lê senhas nem cookies. Par
 
 Para trocar a chave e desligar a rede, feche o jogo e apague o `controle.ini`. Uma chave nova é criada no próximo pedido de QR code.
 
-Encontrou uma falha de segurança? Não publique os detalhes em uma issue. Use **Security > Report a vulnerability** neste repositório, se a opção estiver disponível, ou abra uma issue só pedindo contato.
+Encontrou uma falha de segurança? Conte pelo [canal privado](../SECURITY.md), não em uma issue.

@@ -1,0 +1,39 @@
+name: Problema
+description: Algo não funciona como deveria
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "**Nunca envie** a pasta `perfil`, o `controle.ini`, senhas ou uma foto do QR code. Tudo aqui é público."
+  - type: textarea
+    id: relato
+    attributes:
+      label: O que aconteceu
+      description: O que você fez, o que esperava e o que aconteceu.
+    validations:
+      required: true
+  - type: input
+    id: versoes
+    attributes:
+      label: Versões
+      placeholder: VITube 0.6, ViceHook 0.38.0, Kerosene 0.15.5, Windows 11
+    validations:
+      required: true
+  - type: input
+    id: controle
+    attributes:
+      label: Controle
+      placeholder: PlayStation 4 por Bluetooth, Xbox por cabo, teclado
+  - type: textarea
+    id: registro
+    attributes:
+      label: Registro
+      description: As linhas com [VITube] do mods\ViceHook.log. Leia antes de colar e apague o nome do seu usuário.
+      render: text
+  - type: checkboxes
+    id: confere
+    attributes:
+      label: Confirmação
+      options:
+        - label: Meu texto e minhas imagens não têm dados pessoais
+          required: true
