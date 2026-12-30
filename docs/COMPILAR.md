@@ -29,7 +29,7 @@ O resultado fica em `build\Release`: `VITube.asi` e `VITube.exe`. Para testar no
 Baixe o [vicerpf](https://github.com/0x000NULL/vicerpf/releases) e, no PowerShell:
 
 ```powershell
-.\empacotar.ps1 -Versao 0.0.1 -Vicerpf C:\caminho\do\vicerpf
+.\empacotar.ps1 -Versao 0.0.2 -Vicerpf C:\caminho\do\vicerpf
 ```
 
 O zip e o `SHA256SUMS.txt` saem em `pacote`.

@@ -7,8 +7,9 @@ public:
     static constexpr unsigned CIRCULO = 0x2000, SETAS = 15;  // como no XInput: cima 1, baixo 2, esquerda 4, direita 8
     static constexpr unsigned long long SEGURAR = 500;       // sem seta, menos que isso ainda pode ser um toque do farol
 
-    bool setasNossas = false;  // circulo apertado: as setas ja nao sao do jogo, mas o circulo ainda e
-    bool segurar = false;  // o jogo nao pode ver o direcional nem o circulo neste quadro
+    bool setasNossas = false;  // circulo apertado: o jogo ja nao pode ver as setas nem ele. Esperar a seta deixaria passar o comeco dela
+    bool segurar = false;  // o atalho esta em uso, ate soltar tudo
+    bool toque = false;    // foi so um toque curto no circulo: e do jogo, e precisa ser devolvido
     bool ativou = false;   // acabou de ativar: hora de mostrar o volume
 
     // A seta que vale agora, ou 0.
@@ -17,6 +18,7 @@ public:
         const bool circulo = (botoes & CIRCULO) != 0;
         antes_ = setas;
         ativou = false;
+        toque = setasNossas && !segurar && !circulo && !setas;
         if (!circulo) desde_ = 0;
         else if (!desde_) desde_ = agora + 1;
         if (!segurar) {

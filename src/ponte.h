@@ -4,7 +4,7 @@
 #include <windows.h>
 #include <cstdint>
 
-#define PONTE_NOME L"Local\\VITube.ponte.1"
+#define PONTE_NOME L"Local\\VITube.ponte.2"
 
 enum Pedido : LONG {
     PEDIDO_NENHUM, PEDIDO_PROXIMA, PEDIDO_ANTERIOR, PEDIDO_MOSTRAR, PEDIDO_MAIS, PEDIDO_MENOS,
@@ -45,6 +45,10 @@ struct Ponte {
     volatile LONG voltas;     // quantos PEDIDO_VOLTAR o tocador ja resolveu
     volatile LONG querQr;     // escrito pelo mod: 1 pede o controle pelo celular real
     volatile LONG volume;     // escrito pelo tocador: de 0 a 100, mais 1; 0: ainda nao se sabe
+    // escrito pelo mod, em milesimos: a musica sai de um radio do cenario (Som, em ambiente.h)
+    volatile LONG radioGanho; // mais 1; 0: carro ou fone, sem efeito
+    volatile LONG radioLado;
+    volatile LONG radioLonge;
 };
 
 // O nome so existe enquanto alguem guarda o handle: fecha-lo antes daria uma memoria separada para cada lado.

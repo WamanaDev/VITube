@@ -2,16 +2,19 @@
 
 # VITube
 
-Uma estação de rádio para GTA VI no PC que toca o seu YouTube Music no carro e no fone de ouvido do jogo. Você escolhe a música pelo celular do jogo, pelo controle ou pelo seu celular de verdade.
+Uma estação de rádio para GTA VI no PC que toca o seu YouTube Music no carro, no fone de ouvido e nos rádios do cenário. Você escolhe a música pelo celular do jogo, pelo controle ou pelo seu celular de verdade.
 
 **[Baixar a versão mais recente](../../releases/latest)** · [Tutorial](docs/TUTORIAL.md) · [Problemas comuns](docs/PROBLEMAS.md) · [Privacidade](docs/PRIVACIDADE.md)
 
+<p align="center"><img src="docs/imagens/capa-app.jpg" width="720" alt="VITube no celular do jogo, dentro do carro"></p>
+
 ## O que faz
 
-- **Estação VITube na roda de rádios.** Funciona no carro e, a pé, no fone de ouvido. Ao sintonizar, a música volta de onde parou. Ao trocar de estação ou desligar o rádio, ela pausa.
+- **Estação VITube na roda de rádios.** Funciona no carro, no fone de ouvido e nos rádios do cenário, como o da casa. Ao sintonizar, a música volta de onde parou. Ao trocar de estação ou desligar o rádio, ela pausa.
 - **App no celular do jogo.** Início, busca, biblioteca, fila e player, com teclado na tela para quem joga no controle.
 - **Controle pelo seu celular.** Leia o QR code e abra a mesma tela no navegador, sem instalar nada.
 - **Atalhos dirigindo.** Volume e troca de música sem tirar os olhos da rua.
+- **Som ambiente.** Num rádio do cenário, a música soa como se saísse dele: muda com a distância, com o lado e com o volume do rádio.
 - **Aviso discreto.** O nome da música aparece pequeno, acima do minimapa.
 
 O som sai do site oficial do YouTube Music, aberto em segundo plano no seu PC. O mod não baixa músicas e não mexe em anúncios. Funciona com ou sem Premium; sem Premium, os anúncios tocam normalmente.
@@ -49,13 +52,15 @@ O passo a passo completo está no [tutorial](docs/TUTORIAL.md).
 | Navegar no app do celular | Direcional | Setas |
 | Escolher | X (A) | Enter |
 | Voltar | Círculo (B) | Backspace |
+| Volume, com o app aberto | L1 / R1 (LB / RB) | Page Up / Page Down |
+| Música anterior ou próxima, com o app aberto e a pé | L2 / R2 (LT / RT) | Menu F4 |
 | Volume, pausar, buscar, QR code e mais, no app | Segurar X (A) | Menu F4 |
 
 Os atalhos só valem com a estação VITube ligada. A pé, com o fone, use o app do celular do jogo ou Page Up e Page Down. Um toque curto no círculo continua sendo do jogo.
 
 ## Limites desta versão
 
-- Os rádios do cenário, como o da casa, mostram o VITube na lista, mas ainda ficam mudos nele.
+- Nos rádios do cenário, as paredes ainda não abafam o som.
 - Foi testado em um único PC e com controle de PlayStation 4. Outros controles compatíveis com o ViceHook devem funcionar, mas não foram testados.
 - O YouTube pode mudar o site e quebrar alguma parte do app até o mod ser atualizado.
 

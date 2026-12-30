@@ -25,6 +25,8 @@ O app (`src/site.html`) é um só, no jogo e no celular real. Ele mostra os dado
 | `src/plugin.cpp` | Estação, avisos, menu e atalhos no jogo |
 | `src/celular.cpp`, `src/teclado.h` | App, teclado e QR code no celular do jogo |
 | `src/atalho.h` | Círculo + direcional |
+| `src/ambiente.h`, `src/efeito.h` | Rádios do cenário: quando tocam e como soam |
+| `src/ombros.h` | L1, R1, L2 e R2 com o app aberto |
 | `src/motor.h` | Decide quando a estação toca, no carro e no fone |
 | `src/tocador.cpp` | Janela do YouTube Music e ordens de tocar |
 | `src/espelho.cpp` | Imagem da página para o jogo |

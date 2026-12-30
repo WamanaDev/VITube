@@ -21,6 +21,7 @@
 #include <vector>
 #include "WebView2.h"
 #include "WebView2EnvironmentOptions.h"
+#include "efeito.h"
 #include "espelho.h"
 #include "leitor.h"
 #include "ponte.h"
@@ -33,7 +34,7 @@ static constexpr wchar_t CLASSE[] = L"RadioYouTubeTocador";
 static constexpr UINT MSG_MOSTRAR = WM_APP + 1;
 static constexpr UINT MSG_ACAO = WM_APP + 2;
 static constexpr UINT_PTR RELOGIO = 1;
-static constexpr UINT CALMO_MS = 250, RAPIDO_MS = 30;  // o relogio, sem e com alguem olhando a tela
+static constexpr UINT CALMO_MS = 250, RADIO_MS = 80, RAPIDO_MS = 30;  // o relogio, sem e com alguem olhando a tela
 static constexpr UINT MENU_CELULAR = 1;
 static constexpr ULONGLONG JOGO_PARADO_MS = 4000;  // sem quadro novo: jogo pausado, carregando ou travado
 
@@ -514,9 +515,11 @@ static void acompanharTela() {
     const bool quer = app && g_appPronto;
     if (quer != espelhando()) {
         espelhar(quer);
-        SetTimer(g_janela, RELOGIO, quer ? RAPIDO_MS : CALMO_MS, nullptr);
         anotar(quer ? L"espelho ligado" : L"espelho desligado");
     }
+    static UINT atual = CALMO_MS;
+    const UINT ms = quer ? RAPIDO_MS : jogoAtivo() && g_ponte->radioGanho ? RADIO_MS : CALMO_MS;
+    if (ms != atual) SetTimer(g_janela, RELOGIO, atual = ms, nullptr);
     tiqueEspelho();
     lerParaOCelular();
 
@@ -596,6 +599,24 @@ static void abrirQr() {
                     r.bottom - r.top, g_janela, nullptr, nullptr, nullptr);
 }
 
+// Manda para a pagina como o radio do cenario soa. De tempo em tempo repete: a pagina pode ter recarregado.
+static void acompanharRadio() {
+    static LONG antes[3];
+    static ULONGLONG ultima;
+    const ULONGLONG agora = GetTickCount64();
+    const bool parado = static_cast<LONG64>(agora) - g_ponte->batida >= static_cast<LONG64>(JOGO_PARADO_MS);
+    const LONG som[3] = {jogoAtivo() && !parado ? g_ponte->radioGanho : 0, g_ponte->radioLado, g_ponte->radioLonge};
+    const bool ligou = (som[0] != 0) != (antes[0] != 0);
+    if (!som[0] && !ligou) return;
+    if (!ligou && agora - ultima < 1000 && std::abs(som[0] - antes[0]) < 8 && std::abs(som[1] - antes[1]) < 15 && std::abs(som[2] - antes[2]) < 8) return;
+    if (ligou) anotar(som[0] ? L"som de radio do cenario" : L"som normal");
+    std::copy(som, som + 3, antes);
+    ultima = agora;
+    wchar_t js[96];
+    swprintf_s(js, L"window.__vt&&__vt.radio(%.3f,%.3f,%.3f)", som[0] ? (som[0] - 1) / 1000. : -1., som[1] / 1000., som[2] / 1000.);
+    if (g_pagina) g_pagina->ExecuteScript(js, nullptr);
+}
+
 static void tique() {
     const ULONGLONG agora = GetTickCount64();
     if (InterlockedExchange(&g_ponte->querQr, 0)) ligarRemoto();
@@ -603,6 +624,7 @@ static void tique() {
     acompanharTela();
     InterlockedExchange64(&g_ponte->batidaTocador, static_cast<LONG64>(agora));
     acompanharJogo();
+    acompanharRadio();
     if (!jogoAtivo()) return;
     while (const LONG pedido = tomarPedido(g_ponte)) atender(pedido);
 
@@ -764,6 +786,7 @@ static HRESULT controlePronto(HRESULT hr, ICoreWebView2Controller* controle) {
     controle->put_Bounds(r);
     prepararPagina();
     g_pagina->AddScriptToExecuteOnDocumentCreated(LEITOR, nullptr);
+    g_pagina->AddScriptToExecuteOnDocumentCreated(EFEITO, nullptr);
     mostrar(g_visivel);
     return g_pagina->AddScriptToExecuteOnDocumentCreated(
         RELATO, Callback<ICoreWebView2AddScriptToExecuteOnDocumentCreatedCompletedHandler>([](HRESULT res, LPCWSTR) -> HRESULT {

@@ -4,7 +4,7 @@
 |---|---|
 | A estação não aparece na roda | Confira se `VITube.asi` está na mesma pasta do `ViceHook.dll` e se o ViceHook é 0.27.0 ou mais novo |
 | A estação aparece, mas não há som | Abra `mods\VITube\VITube.exe` com o jogo fechado e veja se a música toca. Confira também o volume do VITube no misturador do Windows |
-| O rádio da casa fica mudo no VITube | Os rádios do cenário ainda não são compatíveis. Use o carro ou o fone |
+| O rádio da casa fica mudo no VITube | Atualize para a 0.0.2. A música some a partir de 20 metros do rádio |
 | O app fica em "Abrindo" | Veja se a pasta `VITube` foi extraída junto e se o [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) está instalado |
 | A biblioteca está vazia ou pede para entrar | Entre na conta pela janela do PC: **F4 > Addons > VITube > Escolher musica** |
 | O rádio desliga sozinho ao entrar no carro | Confira se o rádio dos carros está ligado nas configurações de áudio do jogo |

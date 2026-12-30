@@ -1,3 +1,4 @@
+#include "ombros.h"
 #include "celular.h"
 #include <atomic>
 #include <cstdio>
@@ -130,6 +131,24 @@ static void usarPainel(WORD setas, WORD novos) {
     if (g_botao >= 5) g_painel = false;  // os outros se repetem: o painel fica
 }
 
+static ULONGLONG g_faixaAte;  // ate quando o volume ou a troca de musica fica escrito embaixo
+static int g_faixa;           // a ultima Ombros::Acao
+static bool g_dirigindo;
+
+static void lerOmbros(const VhPad& p, bool comecou) {
+    static Ombros ombros;
+    if (comecou) ombros = Ombros{}, g_faixaAte = 0;
+    g_dirigindo = segurarOmbros();
+    const ULONGLONG agora = GetTickCount64();
+    const int acao = ombros.quadro(p.buttons, p.leftTrigger, p.rightTrigger, !g_dirigindo, agora);
+    if (!acao) return;
+    static constexpr LONG PEDIDOS[] = {0, PEDIDO_MENOS, PEDIDO_MAIS, PEDIDO_ANTERIOR, PEDIDO_PROXIMA};
+    enviarPedido(g_ponte, PEDIDOS[acao]);
+    g_controle = true;
+    g_faixa = acao;
+    g_faixaAte = agora + 1500;
+}
+
 // Direcional com repeticao, A e B. O botao que abriu o app precisa ser solto antes.
 static void lerControle(bool comecou) {
     static WORD antes;
@@ -140,6 +159,7 @@ static void lerControle(bool comecou) {
         return;
     }
     const bool ha = getPadState(&p) != FALSE;
+    lerOmbros(p, comecou);
     if (p.buttons) g_controle = true;
     if (!ha) g_controle = false;
     g_botoesSoltos = !(p.buttons & (BOTAO_A | BOTAO_B));
@@ -218,6 +238,20 @@ static void faixa(const char* a, const char* b) {
     drawRect(0.f, 0.86f, 1.f, 0.14f, 0x101010F0);
     drawText(a, 0.5f, 0.88f, 0.026f, 0xFFFFFFFF, 1);
     drawText(b, 0.5f, 0.915f, 0.026f, 0xFFFFFFFF, 1);
+}
+
+// O que o ombro ou o gatilho acabou de fazer. VOLUME: de 0 a 100, ou negativo enquanto nao se sabe.
+static void desenharFaixa(int acao, int volume) {
+    drawRect(0.f, 0.90f, 1.f, 0.10f, 0x101010F0);
+    if (acao > Ombros::MAIS || volume < 0) {
+        drawText(acao > Ombros::MAIS ? (acao == Ombros::PROXIMA ? "Próxima música" : "Música anterior") : "Volume", 0.5f, 0.932f, 0.030f, 0xFFFFFFFF, 1);
+        return;
+    }
+    char t[24];
+    snprintf(t, sizeof t, "Volume %d%%", volume);
+    drawText(t, 0.5f, 0.915f, 0.030f, 0xFFFFFFFF, 1);
+    drawRect(0.1f, 0.965f, 0.8f, 0.010f, 0x606060FF);
+    if (volume) drawRect(0.1f, 0.965f, 0.008f * volume, 0.010f, 0xFF0033FF);
 }
 
 static void desenharTeclado() {
@@ -303,6 +337,7 @@ static int telaDoApp(bool ligada) {
                       : !vivo() || !serie ? (g_ponte->estado == ESTADO_ERRO ? 1 : 2)
                       : tecladoAberto() ? 100 + g_teclado.linha * Teclado::MAX + g_teclado.coluna
                       : appEditando() ? (g_controle ? 6 : 3)
+                      : !g_painel && GetTickCount64() < g_faixaAte ? -10 * static_cast<int>(g_faixa <= Ombros::MAIS ? g_ponte->volume : 0) - g_faixa
                       : GetTickCount64() < g_loginAte ? 5
                       : g_painel ? 1000 + g_botao + 10 * g_ponte->volume + (g_ponte->estado == ESTADO_TOCANDO ? 5000 : 0)
                       : !ligada && GetTickCount64() - g_abertoEm < DICA_MS ? 4
@@ -321,7 +356,12 @@ static int telaDoApp(bool ligada) {
     }
     if (aviso == 3) faixa("Digite no teclado", "Enter busca, Esc cancela");
     if (aviso == 6) faixa("Escolha na lista", "Círculo volta ao teclado");
-    if (aviso == 7) faixa("Segure o X para volume,", "pausar, buscar e mais");
+    if (aviso == 7) {
+        const bool xbox = getPadKind() == VH_PAD_XBOX;
+        if (g_dirigindo) faixa(xbox ? "LB e RB mudam o volume" : "L1 e R1 mudam o volume", xbox ? "Segure o A para mais" : "Segure o X para mais");
+        else faixa(xbox ? "LB RB volume, LT RT música" : "L1 R1 volume, L2 R2 música", xbox ? "Segure o A para mais" : "Segure o X para mais");
+    }
+    if (aviso < 0) desenharFaixa(-aviso % 10, -aviso / 10 - 1);
     if (qr) {
     } else if (aviso >= 1000) desenharPainel();
     else if (aviso >= 100) desenharTeclado();

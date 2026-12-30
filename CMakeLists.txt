@@ -41,7 +41,7 @@ set_source_files_properties(src/site.rc PROPERTIES OBJECT_DEPENDS "${CMAKE_SOURC
 
 # A logica do atalho e do radio, sem o jogo: ctest --test-dir build -C Release
 enable_testing()
-foreach(t atalho motor)
+foreach(t atalho motor ambiente ombros)
   add_executable(teste_${t} testes/${t}.cpp)
   target_include_directories(teste_${t} PRIVATE src)
   target_compile_options(teste_${t} PRIVATE /utf-8)

@@ -10,6 +10,9 @@ bool celular(bool ligada);
 void encerrarCelular();
 void pedirQr();       // do plugin.cpp: mostra ou esconde o QR code do controle pelo celular real
 int qrNoCelular();    // idem: 0 nao pedido, 1 preparando, 2 demorando, 3 pronto
-void fecharQr();      // idem
+void fecharQr();
+
+// O jogo nao pode usar LB, RB, LT e RT neste quadro. Dirigindo, os gatilhos continuam dele. Verdadeiro: no carro.
+bool segurarOmbros();      // idem
 bool appAberto();     // qualquer thread
 bool appEditando();   // ha um campo de texto esperando letras

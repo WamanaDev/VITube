@@ -1,5 +1,11 @@
 # Mudanças
 
+## 0.0.2 (30/12/2026)
+
+- Rádios do cenário, como o da casa, agora tocam, com som ambiente: distância, lado, timbre de caixa pequena e eco.
+- Com o app aberto no celular do jogo: L1 / R1 para volume e, a pé, L2 / R2 para trocar de música.
+- Corrigido: usar o atalho do círculo logo em seguida abria o celular do jogo.
+
 ## 0.0.1 (30/12/2026)
 
 Primeira versão pública.

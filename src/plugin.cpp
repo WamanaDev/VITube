@@ -5,6 +5,9 @@
 // estacao de mod os arquivos de uma pasta, entao a pasta dela tem um arquivo de silencio.
 //
 // Feito com o SDK do ViceHook 0.27.0 e a interface de addons 1.3 do Kerosene.
+#include <cmath>
+#include <iterator>
+#include <mutex>
 #include <algorithm>
 #include <cstdio>
 #include <cstring>
@@ -13,6 +16,7 @@
 #include "natives.h"
 #include "kerosene_addon.h"
 #include "celular.h"
+#include "ambiente.h"
 #include "motor.h"
 #include "atalho.h"
 #include "icone.h"
@@ -20,7 +24,7 @@
 
 #define MOD_ID "wamana.radioyoutube"  // nunca muda: o Kerosene guarda os ajustes por ele
 #define MOD_NAME "VITube"
-#define MOD_VERSION "0.0.1"
+#define MOD_VERSION "0.0.2"
 
 static constexpr ULONGLONG CARTAO_MS = 6000;
 static constexpr ULONGLONG TOCADOR_SUMIDO_MS = 5000;
@@ -229,6 +233,70 @@ static bool estacaoLigada(bool escolhida) {
     return ligada;
 }
 
+// ---- os radios do cenario ----
+// O ViceHook so acompanha o radio do jogador. Os scripts do jogo perguntam a estacao de cada radio que da para usar, e
+// assim o mod fica sabendo quais existem; dai em diante ele mesmo pergunta, enquanto o jogador estiver perto.
+// As tres funcoes nao tem nome no SDK. Vistas em jogo com o radio da casa: ligado ou nao, a estacao e o volume.
+
+static constexpr uint64_t ESTACAO_DE = 0x383462BD52AD0E50ull, VOLUME_DE = 0x93D7D93C96518E53ull;
+static std::mutex g_radiosTranca;
+static Entity g_radios[8];
+static int g_radiosProximo;
+
+// Roda nas linhas de execucao do jogo: so guarda quem e.
+static void aoPerguntarEstacao(uint64_t, const uint64_t* args, int argc, const uint64_t*) {
+    if (argc < 2) return;
+    Entity e;
+    e.a = args[0], e.b = args[1];
+    if (!e.valid()) return;
+    std::lock_guard<std::mutex> t(g_radiosTranca);
+    for (const Entity& r : g_radios)
+        if (r == e) return;
+    g_radios[g_radiosProximo++ % 8] = e;
+}
+
+// Ate o radio mais perto ligado na nossa estacao, em metros; negativa quando nao ha nenhum. SOM: como ele soa daqui.
+static float distanciaDoRadio(Som& som) {
+    Entity radios[8];
+    {
+        std::lock_guard<std::mutex> t(g_radiosTranca);
+        std::copy(std::begin(g_radios), std::end(g_radios), radios);
+    }
+    float menor = -1.f;
+    const Vector3 eu = ENTITY::GET_ENTITY_COORDS(PLAYER::PLAYER_PED_ID(), TRUE);
+    for (const Entity& r : radios) {
+        // o fone e o carro tambem aparecem aqui, e ja sao do Motor
+        if (!r.valid() || !ENTITY::DOES_ENTITY_EXIST(r) || ENTITY::IS_ENTITY_A_PED(r) || ENTITY::IS_ENTITY_A_VEHICLE(r)) continue;
+        const Vector3 dele = ENTITY::GET_ENTITY_COORDS(r, TRUE);
+        const float x = dele.x - eu.x, y = dele.y - eu.y, z = dele.z - eu.z, d = std::sqrt(x * x + y * y + z * z);
+        if (d > Ambiente::SAI || (menor >= 0.f && d >= menor)) continue;
+        if (!_UNNAMED::_0x2D6C7D8A73506B74(r, FALSE)) continue;
+        if (vh::invoke<uint32_t>(ESTACAO_DE, r) != g_estacao) continue;
+        menor = d;
+        som = somDoRadio(x, y, z, CAM::GET_GAMEPLAY_CAM_ROT(2).z, vh::invoke<float>(VOLUME_DE, r));
+    }
+    return menor;
+}
+
+static bool ambienteLigado(Som& som) {
+    static Ambiente ambiente;
+    static ULONGLONG lido;
+    static float distancia = -1.f;
+    static Som ultimo;
+    static bool antes;
+    const ULONGLONG agora = GetTickCount64();
+    if (agora - lido >= 100) lido = agora, distancia = g_noCarro ? -1.f : distanciaDoRadio(ultimo);
+    som = ultimo;
+    const bool ligado = ambiente.quadro(agora, distancia);
+    if (ligado != antes) {
+        char linha[96];
+        snprintf(linha, sizeof linha, "[VITube] radio do cenario %s, a %.1f m", ligado ? "ligado" : "parou", distancia);
+        logLine(linha);
+        antes = ligado;
+    }
+    return ligado;
+}
+
 // ---- o cartao ----
 
 struct Texto {
@@ -302,6 +370,22 @@ static void desligarAcoes(const char* const (&acoes)[N]) {
         for (int controle = 0; controle < 3; ++controle) PAD::DISABLE_CONTROL_ACTION(controle, joaat(a), FALSE);
 }
 
+static constexpr const char* ACOES_OMBROS[] = {
+    "INPUT_COVER", "INPUT_NEXT_WEAPON", "INPUT_PREV_WEAPON", "INPUT_SELECT_WEAPON", "INPUT_SELECT_NEXT_WEAPON", "INPUT_SELECT_PREV_WEAPON",
+    "INPUT_OPEN_WHEEL_MENU", "INPUT_SELECT_NEXT_WHEEL", "INPUT_SELECT_ITEM_WHEEL", "INPUT_WEAPON_WHEEL_NEXT", "INPUT_WEAPON_WHEEL_PREV",
+    "INPUT_WEAPON_SPECIAL", "INPUT_WEAPON_SPECIAL_TWO", "INPUT_VEH_SELECT_NEXT_WEAPON", "INPUT_VEH_SELECT_PREV_WEAPON", "INPUT_VEH_AIM",
+    "INPUT_VEH_CAR_AIM", "INPUT_VEH_PASSENGER_AIM", "INPUT_VEH_ATTACK", "INPUT_VEH_PASSENGER_ATTACK", "INPUT_THROW", "INPUT_THROW_GRENADE",
+    "INPUT_QUICK_THROW_AIM"};
+static constexpr const char* ACOES_GATILHOS[] = {
+    "INPUT_AIM", "INPUT_ACCURATE_AIM", "INPUT_ATTACK", "INPUT_ATTACK2", "INPUT_INTERACT_LOCKON", "INPUT_MELEE_ATTACK", "INPUT_MELEE_ATTACK_LIGHT",
+    "INPUT_MELEE_ATTACK_HEAVY", "INPUT_MELEE_ATTACK_ALTERNATE", "INPUT_MELEE_BLOCK", "INPUT_MELEE_GRAPPLE", "INPUT_MELEE_GRAPPLE_ATTACK"};
+
+bool segurarOmbros() {
+    desligarAcoes(ACOES_OMBROS);
+    if (!g_noCarro) desligarAcoes(ACOES_GATILHOS);
+    return g_noCarro;
+}
+
 // Para saber pelo log se alguma seta do atalho ainda chegou ao jogo, e por qual acao.
 static void anotarSeta(unsigned seta) {
     static int linhas;
@@ -311,6 +395,22 @@ static void anotarSeta(unsigned seta) {
     for (const char* a : ACOES_SETAS)
         if (PAD::IS_CONTROL_PRESSED(0, joaat(a))) l += std::string(" ") + (a + 6);
     logLine(l.c_str());
+}
+
+// Devolve ao jogo o toque curto no circulo, que o atalho segurou para ver se vinha uma seta.
+static void devolverToque(bool toque, ULONGLONG agora) {
+    static constexpr const char* ACOES[] = {"INPUT_VEH_HEADLIGHT", "INPUT_FRONTEND_CANCEL"};
+    static ULONGLONG desde;
+    static int linhas;
+    if (toque) desde = agora;
+    if (!desde) return;
+    if (agora - desde < 80) return desligarAcoes(ACOES_FAROL);  // o pedaco do toque real que ele ainda possa ter visto nao conta
+    if (agora - desde < 160) {
+        for (const char* a : ACOES) PAD::SET_CONTROL_VALUE_NEXT_FRAME(0, joaat(a), 1.f);
+        return;
+    }
+    if (linhas < 5) ++linhas, logLine(PAD::IS_CONTROL_PRESSED(0, joaat(ACOES[0])) ? "[VITube] toque no circulo devolvido, o jogo viu" : "[VITube] toque no circulo devolvido");
+    desde = 0;
 }
 
 static void atalhoNoControle(bool ligada) {
@@ -324,8 +424,9 @@ static void atalhoNoControle(bool ligada) {
     const ULONGLONG agora = GetTickCount64();
     const unsigned seta = atalho.quadro(p.buttons, agora);
     if (seta) anotarSeta(seta);
-    if (atalho.setasNossas) desligarAcoes(ACOES_SETAS);
-    if (atalho.segurar) {
+    devolverToque(atalho.toque, agora);
+    if (atalho.setasNossas || atalho.segurar) {
+        desligarAcoes(ACOES_SETAS);
         desligarAcoes(ACOES_FAROL);
         blockGameInput(VH_BLOCK_PAD_NAV);
         InterlockedExchange64(&g_atalhoAte, static_cast<LONG64>(agora + 100));
@@ -454,8 +555,10 @@ static void aoDescarregar() {
 static bool quadro() {
     static bool antes, escolhidaAntes;
     const bool escolhida = radioStationNow() == g_estacao;
-    if (escolhida) garantirTocador();
-    const bool ligada = estacaoLigada(escolhida);
+    Som som;
+    const bool doJogador = estacaoLigada(escolhida), doCenario = ambienteLigado(som);
+    const bool ligada = doJogador || doCenario;
+    if (escolhida || doCenario) garantirTocador();
     if (ligada != antes || escolhida != escolhidaAntes) {
         char linha[128];
         snprintf(linha, sizeof linha, "[VITube] escolhida %d, ligada %d, %s", escolhida, ligada, g_noCarro ? "no carro" : "a pe");
@@ -464,6 +567,10 @@ static bool quadro() {
         escolhidaAntes = escolhida;
     }
     if (!g_ponte) return false;
+    // no fone ou no carro a musica e do jogador, e o efeito sai
+    InterlockedExchange(&g_ponte->radioLado, std::lround(som.lado * 1000.f));
+    InterlockedExchange(&g_ponte->radioLonge, std::lround(som.longe * 1000.f));
+    InterlockedExchange(&g_ponte->radioGanho, doCenario && !doJogador ? std::lround(som.ganho * 1000.f) + 1 : 0);
     InterlockedExchange(&g_ponte->tocar, ligada);
     InterlockedExchange(&g_ligada, ligada);
     if (ligada) blockGameKey(VK_PRIOR), blockGameKey(VK_NEXT);
@@ -489,6 +596,7 @@ static void scriptMain() {
     g_estacao = pasta.empty() ? 0 : radioStationAdd("radio_wamana_youtube", "VITube", (pasta + L"VITube\\silencio").c_str());
     logLine(g_estacao ? "[VITube] estacao criada" : "[VITube] estacao NAO criada");
     if (g_estacao) g_registro.abrir(g_estacao);
+    if (g_estacao && !nativeWatch(ESTACAO_DE, aoPerguntarEstacao)) logLine("[VITube] sem os radios do cenario");
     iniciarCelular(g_modulo, g_ponte);
     keyboardHandlerRegister(aoTeclarVolume);
     for (const int vk : {VK_PRIOR, VK_NEXT}) inputClaim(g_modulo, MOD_NAME, &vk, 1, vk == VK_PRIOR ? "VITube: aumentar volume" : "VITube: diminuir volume");

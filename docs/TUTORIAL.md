@@ -44,6 +44,10 @@ Você digita a senha na página do próprio Google. O mod não lê nem envia a s
 
 A pé, com o fone de ouvido do jogo, escolha a estação **VITube** do mesmo jeito. Sem o fone, a música fica pausada.
 
+Nos rádios do cenário, como o da casa, ligue e escolha **VITube**. A música sai do rádio: fica mais baixa quando você se afasta e some a uns 20 metros.
+
+Com o app aberto no celular do jogo, **L1 / R1** mudam o volume e, a pé, **L2 / R2** trocam de música.
+
 Não é preciso deixar o `VITube.exe` aberto: o mod abre e fecha o programa junto com o jogo.
 
 ## 4. Usar os atalhos
@@ -62,7 +66,7 @@ Aperte primeiro o círculo e depois a seta. No teclado, Page Up e Page Down muda
 3. **Segure X (A)** para abrir os controles: volume, pausar, buscar, QR code e outros.
 4. Ao buscar, um teclado aparece na tela. No PC, você também pode digitar direto.
 
-Dá para escolher a música a pé, mas ela só toca no carro ou no fone, na estação VITube.
+Dá para escolher a música a pé, mas ela só toca no carro, no fone ou num rádio do cenário, na estação VITube.
 
 ## 6. Controlar pelo seu celular
 
