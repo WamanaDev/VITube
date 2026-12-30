@@ -1,0 +1,9 @@
+build/
+deps/
+pacote/
+*.zip
+# Dados de quem joga: nunca podem entrar aqui
+perfil/
+*.ini
+*.log
+EBWebView/

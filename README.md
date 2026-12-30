@@ -1,0 +1,70 @@
+<p align="center"><img src="icone/icone.png" width="96" alt="Ícone do VITube"></p>
+
+# VITube
+
+Uma estação de rádio para GTA VI no PC que toca o seu YouTube Music dentro do carro. Você escolhe a música pelo celular do jogo, pelo controle ou pelo seu celular de verdade.
+
+**[Baixar a versão mais recente](../../releases/latest)** · [Tutorial](docs/TUTORIAL.md) · [Problemas comuns](docs/PROBLEMAS.md) · [Privacidade](docs/PRIVACIDADE.md)
+
+## O que faz
+
+- **Estação VITube na roda de rádios.** Ao sintonizar, a música volta de onde parou. Ao trocar de estação, desligar o rádio ou sair do carro, ela pausa.
+- **App no celular do jogo.** Início, busca, biblioteca, fila e player, com teclado na tela para quem joga no controle.
+- **Controle pelo seu celular.** Leia o QR code e abra a mesma tela no navegador, sem instalar nada.
+- **Atalhos dirigindo.** Volume e troca de música sem tirar os olhos da rua.
+- **Aviso discreto.** O nome da música aparece pequeno, acima do minimapa.
+
+O som sai do site oficial do YouTube Music, aberto em segundo plano no seu PC. O mod não baixa músicas e não mexe em anúncios. Funciona com ou sem Premium; sem Premium, os anúncios tocam normalmente.
+
+## Requisitos
+
+| O quê | Detalhe |
+|---|---|
+| Windows 10 ou 11, 64 bits | Testado no Windows 11 |
+| GTA VI no PC com mods | Testado no VODKA-Continued. O mod não inclui nem fornece o jogo |
+| [ViceHook](https://github.com/0x000NULL/vicehook/releases) | 0.27.0 ou mais novo. Testado na 0.38.0 |
+| [Kerosene](https://github.com/ACDevkit/Kerosene/releases) | Recomendado. Dá o menu F4 e é o que segura os botões do controle de PlayStation por Bluetooth. Testado na 0.15.5-alpha |
+| [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) | Já vem no Windows 11 e na maioria dos Windows 10 |
+| Internet e conta Google | A conta é opcional, mas sem ela não há biblioteca |
+| Para usar o seu celular | PC e celular na mesma rede |
+
+Consumo medido fora do jogo: cerca de 600 MB de memória, 7,5% de um núcleo do processador só com música e 22% com a tela do app aberta.
+
+## Instalação rápida
+
+1. Feche o jogo.
+2. Baixe o `VITube-x.y.zip` em [Releases](../../releases/latest).
+3. Extraia **tudo** dentro da pasta `mods` do jogo, a mesma onde está o `ViceHook.dll`.
+4. Abra `mods\VITube\VITube.exe`, entre na sua conta e feche a janela.
+5. Abra o jogo, entre em um carro e escolha **VITube** na roda de rádios.
+
+O passo a passo completo está no [tutorial](docs/TUTORIAL.md).
+
+## Controles
+
+| Ação | Controle | Teclado |
+|---|---|---|
+| Aumentar ou diminuir o volume, dirigindo | Segurar círculo (B) + cima ou baixo | Page Up / Page Down |
+| Próxima música ou anterior, dirigindo | Segurar círculo (B) + direita ou esquerda | Menu F4 |
+| Navegar no app do celular | Direcional | Setas |
+| Escolher | X (A) | Enter |
+| Voltar | Círculo (B) | Backspace |
+| Volume, pausar, buscar, QR code e mais, no app | Segurar X (A) | Menu F4 |
+
+Os atalhos só valem com a estação VITube ligada. Um toque curto no círculo continua sendo do jogo.
+
+## Limites desta versão
+
+- A música toca só no carro. Fones de ouvido e rádios espalhados pelo mapa ainda não funcionam.
+- Foi testado em um único PC e com controle de PlayStation 4. Outros controles compatíveis com o ViceHook devem funcionar, mas não foram testados.
+- O YouTube pode mudar o site e quebrar alguma parte do app até o mod ser atualizado.
+
+## Para quem programa
+
+[Como compilar](docs/COMPILAR.md) · [Como funciona](docs/COMO-FUNCIONA.md) · [Mudanças de cada versão](CHANGELOG.md)
+
+## Licença e avisos
+
+Código sob a [licença MIT](LICENSE). Os componentes de outros autores estão em [AVISOS-DE-TERCEIROS.md](AVISOS-DE-TERCEIROS.md).
+
+Projeto de fã, sem ligação com Rockstar Games, Take-Two, Google ou YouTube. As marcas são dos seus donos. Nenhum arquivo do jogo faz parte deste repositório.
