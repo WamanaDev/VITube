@@ -25,7 +25,7 @@ O app (`src/site.html`) é um só, no jogo e no celular real. Ele mostra os dado
 | `src/plugin.cpp` | Estação, avisos, menu e atalhos no jogo |
 | `src/celular.cpp`, `src/teclado.h` | App, teclado e QR code no celular do jogo |
 | `src/atalho.h` | Círculo + direcional |
-| `src/motor.h` | Mantém a estação quando o motor liga |
+| `src/motor.h` | Decide quando a estação toca, no carro e no fone |
 | `src/tocador.cpp` | Janela do YouTube Music e ordens de tocar |
 | `src/espelho.cpp` | Imagem da página para o jogo |
 | `src/leitor.h` | Leitura dos dados da página |

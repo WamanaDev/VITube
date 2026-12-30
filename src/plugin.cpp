@@ -20,7 +20,7 @@
 
 #define MOD_ID "wamana.radioyoutube"  // nunca muda: o Kerosene guarda os ajustes por ele
 #define MOD_NAME "VITube"
-#define MOD_VERSION "0.6"
+#define MOD_VERSION "0.0.1"
 
 static constexpr ULONGLONG CARTAO_MS = 6000;
 static constexpr ULONGLONG TOCADOR_SUMIDO_MS = 5000;
@@ -181,6 +181,7 @@ static bool desceu(bool& antes, WORD botao, int vk) {
 static void religar(Passo passo, const Entity& carro) {
     static constexpr uint32_t SYMPHONY = joaat("radio_symphony_fm");
     BOOL estacao = -1, ligou = -1;
+    const BOOL antes = _UNNAMED::_0x2D6C7D8A73506B74(carro, FALSE);
     if (passo == Passo::VOLTAR) {
         estacao = radioStationTune(g_estacao);
         if (estacao) g_sintonizada = true;
@@ -192,22 +193,37 @@ static void religar(Passo passo, const Entity& carro) {
         ligou = _UNNAMED::_0x31B01D2DA84EFE7B(carro, FALSE);
     }
     char linha[128];
-    snprintf(linha, sizeof linha, "[VITube] religar passo %d: estacao %d, ligou %d, o jogo diz %d", static_cast<int>(passo), estacao, ligou,
+    snprintf(linha, sizeof linha, "[VITube] religar passo %d: estacao %d, ligou %d, o jogo dizia %d e diz %d", static_cast<int>(passo), estacao, ligou, antes,
              _UNNAMED::_0x2D6C7D8A73506B74(carro, FALSE));
     logLine(linha);
 }
 
+static bool g_noCarro;  // a pe, a estacao toca no fone de ouvido
+
 static bool estacaoLigada(bool escolhida) {
     static Motor motor;
-    static bool xAntes, trianguloAntes;
+    static bool xAntes, tocavaAntes, sentou;
+    static ULONGLONG xEm;
     const Entity usado = PED::GET_VEHICLE_PED_IS_USING(PLAYER::PLAYER_PED_ID(), FALSE);
     Quadro q;
     q.agora = GetTickCount64();
     q.carro = ENTITY::DOES_ENTITY_EXIST(usado) ? idDe(usado) : 0;
+    g_noCarro = q.carro != 0;
     q.nossa = escolhida;
     q.toca = g_registro.aberto() ? g_registro.tocando() : (escolhida && jogoDizLigado());
     q.botao = desceu(xAntes, 0x1000, VK_RETURN) && !appAberto();
-    q.saindo = desceu(trianguloAntes, 0x8000, 'F') && !appAberto();
+    // so o triangulo nao basta: ele tambem e apertado sem sair. Vale quem estava sentado e ja nao esta.
+    const bool sentado = q.carro && PED::IS_PED_SITTING_IN_ANY_VEHICLE(PLAYER::PLAYER_PED_ID());
+    sentou = q.carro && (sentou || sentado);
+    q.saindo = sentou && !sentado;
+    if (q.botao) xEm = q.agora;
+    if (tocavaAntes && !q.toca && q.carro) {
+        char linha[128];
+        snprintf(linha, sizeof linha, "[VITube] o radio caiu: X ha %llu ms, saindo %d, o jogo diz %d", xEm ? q.agora - xEm : 0, q.saindo,
+                 _UNNAMED::_0x2D6C7D8A73506B74(usado, FALSE));
+        logLine(linha);
+    }
+    tocavaAntes = q.toca;
     const bool ligada = motor.quadro(q);
     if (motor.passo != Passo::NADA) religar(motor.passo, usado);
     return ligada;
@@ -442,7 +458,7 @@ static bool quadro() {
     const bool ligada = estacaoLigada(escolhida);
     if (ligada != antes || escolhida != escolhidaAntes) {
         char linha[128];
-        snprintf(linha, sizeof linha, "[VITube] escolhida %d, ligada %d", escolhida, ligada);
+        snprintf(linha, sizeof linha, "[VITube] escolhida %d, ligada %d, %s", escolhida, ligada, g_noCarro ? "no carro" : "a pe");
         logLine(linha);
         antes = ligada;
         escolhidaAntes = escolhida;
@@ -451,7 +467,7 @@ static bool quadro() {
     InterlockedExchange(&g_ponte->tocar, ligada);
     InterlockedExchange(&g_ligada, ligada);
     if (ligada) blockGameKey(VK_PRIOR), blockGameKey(VK_NEXT);
-    atalhoNoControle(ligada);
+    atalhoNoControle(ligada && g_noCarro);  // a pe, o circulo e as setas continuam sendo do jogo
     cartao(ligada);
     return ligada;
 }

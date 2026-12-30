@@ -20,7 +20,7 @@ No **Developer Command Prompt** do Visual Studio:
 build.cmd
 ```
 
-O script compila tudo, testa a lógica do atalho e carrega o mod no simulador do ViceHook. O simulador não tem rádio nem celular, por isso ele espera a mensagem "estacao NAO criada".
+O script compila tudo, testa a lógica do atalho e do rádio e carrega o mod no simulador do ViceHook. O simulador não tem rádio nem celular, por isso ele espera a mensagem "estacao NAO criada".
 
 O resultado fica em `build\Release`: `VITube.asi` e `VITube.exe`. Para testar no jogo, troque os dois arquivos juntos.
 
@@ -29,7 +29,7 @@ O resultado fica em `build\Release`: `VITube.asi` e `VITube.exe`. Para testar no
 Baixe o [vicerpf](https://github.com/0x000NULL/vicerpf/releases) e, no PowerShell:
 
 ```powershell
-.\empacotar.ps1 -Versao 0.6 -Vicerpf C:\caminho\do\vicerpf
+.\empacotar.ps1 -Versao 0.0.1 -Vicerpf C:\caminho\do\vicerpf
 ```
 
 O zip e o `SHA256SUMS.txt` saem em `pacote`.

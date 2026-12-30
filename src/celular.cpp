@@ -325,7 +325,7 @@ static int telaDoApp(bool ligada) {
     if (qr) {
     } else if (aviso >= 1000) desenharPainel();
     else if (aviso >= 100) desenharTeclado();
-    if (aviso == 4) faixa("Escolha aqui. A música toca", "no carro, na estação VITube");
+    if (aviso == 4) faixa("Escolha aqui. A música toca", "no carro ou no fone, no VITube");
     if (aviso == 5) faixa("Para entrar na conta, use", "F4 > VITube > Escolher musica");
     layerEnd();
     return camada;

@@ -23,7 +23,7 @@ Só a versão mais recente recebe correções.
 O único download oficial é a página de [Releases](https://github.com/WamanaDev/VITube/releases) deste repositório. Cada versão traz um `SHA256SUMS.txt`. Para conferir, no PowerShell:
 
 ```powershell
-Get-FileHash .\VITube-0.6.zip
+Get-FileHash .\VITube-0.0.1.zip
 ```
 
 O mod nunca pede a sua senha fora da página do Google.

@@ -39,9 +39,11 @@ endif()
 
 set_source_files_properties(src/site.rc PROPERTIES OBJECT_DEPENDS "${CMAKE_SOURCE_DIR}/src/site.html")
 
-# A logica do atalho do controle, sem o jogo: ctest --test-dir build -C Release
+# A logica do atalho e do radio, sem o jogo: ctest --test-dir build -C Release
 enable_testing()
-add_executable(teste_atalho testes/atalho.cpp)
-target_include_directories(teste_atalho PRIVATE src)
-target_compile_options(teste_atalho PRIVATE /utf-8)
-add_test(NAME atalho COMMAND teste_atalho)
+foreach(t atalho motor)
+  add_executable(teste_${t} testes/${t}.cpp)
+  target_include_directories(teste_${t} PRIVATE src)
+  target_compile_options(teste_${t} PRIVATE /utf-8)
+  add_test(NAME ${t} COMMAND teste_${t})
+endforeach()

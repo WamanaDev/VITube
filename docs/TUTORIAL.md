@@ -36,17 +36,19 @@ Também dá para fazer pelo jogo: **F4 > Addons > VITube > Escolher musica**.
 
 Você digita a senha na página do próprio Google. O mod não lê nem envia a senha.
 
-## 3. Ouvir no carro
+## 3. Ouvir no carro e no fone
 
 1. Entre em um carro e abra a roda de rádios.
 2. Escolha **VITube**. A última música continua de onde parou.
 3. O nome da música e do artista aparece por alguns segundos acima do minimapa.
 
+A pé, com o fone de ouvido do jogo, escolha a estação **VITube** do mesmo jeito. Sem o fone, a música fica pausada.
+
 Não é preciso deixar o `VITube.exe` aberto: o mod abre e fecha o programa junto com o jogo.
 
 ## 4. Usar os atalhos
 
-Com a estação ligada, segure **círculo (B)** e use o direcional:
+Dirigindo, com a estação ligada, segure **círculo (B)** e use o direcional:
 
 - **Cima ou baixo:** volume. Pode manter apertado.
 - **Direita ou esquerda:** próxima música ou anterior.
@@ -60,7 +62,7 @@ Aperte primeiro o círculo e depois a seta. No teclado, Page Up e Page Down muda
 3. **Segure X (A)** para abrir os controles: volume, pausar, buscar, QR code e outros.
 4. Ao buscar, um teclado aparece na tela. No PC, você também pode digitar direto.
 
-Dá para escolher a música a pé, mas ela só toca no carro, na estação VITube.
+Dá para escolher a música a pé, mas ela só toca no carro ou no fone, na estação VITube.
 
 ## 6. Controlar pelo seu celular
 

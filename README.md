@@ -2,13 +2,13 @@
 
 # VITube
 
-Uma estação de rádio para GTA VI no PC que toca o seu YouTube Music dentro do carro. Você escolhe a música pelo celular do jogo, pelo controle ou pelo seu celular de verdade.
+Uma estação de rádio para GTA VI no PC que toca o seu YouTube Music no carro e no fone de ouvido do jogo. Você escolhe a música pelo celular do jogo, pelo controle ou pelo seu celular de verdade.
 
 **[Baixar a versão mais recente](../../releases/latest)** · [Tutorial](docs/TUTORIAL.md) · [Problemas comuns](docs/PROBLEMAS.md) · [Privacidade](docs/PRIVACIDADE.md)
 
 ## O que faz
 
-- **Estação VITube na roda de rádios.** Ao sintonizar, a música volta de onde parou. Ao trocar de estação, desligar o rádio ou sair do carro, ela pausa.
+- **Estação VITube na roda de rádios.** Funciona no carro e, a pé, no fone de ouvido. Ao sintonizar, a música volta de onde parou. Ao trocar de estação ou desligar o rádio, ela pausa.
 - **App no celular do jogo.** Início, busca, biblioteca, fila e player, com teclado na tela para quem joga no controle.
 - **Controle pelo seu celular.** Leia o QR code e abra a mesma tela no navegador, sem instalar nada.
 - **Atalhos dirigindo.** Volume e troca de música sem tirar os olhos da rua.
@@ -51,11 +51,11 @@ O passo a passo completo está no [tutorial](docs/TUTORIAL.md).
 | Voltar | Círculo (B) | Backspace |
 | Volume, pausar, buscar, QR code e mais, no app | Segurar X (A) | Menu F4 |
 
-Os atalhos só valem com a estação VITube ligada. Um toque curto no círculo continua sendo do jogo.
+Os atalhos só valem com a estação VITube ligada. A pé, com o fone, use o app do celular do jogo ou Page Up e Page Down. Um toque curto no círculo continua sendo do jogo.
 
 ## Limites desta versão
 
-- A música toca só no carro. Fones de ouvido e rádios espalhados pelo mapa ainda não funcionam.
+- Os rádios do cenário, como o da casa, mostram o VITube na lista, mas ainda ficam mudos nele.
 - Foi testado em um único PC e com controle de PlayStation 4. Outros controles compatíveis com o ViceHook devem funcionar, mas não foram testados.
 - O YouTube pode mudar o site e quebrar alguma parte do app até o mod ser atualizado.
 

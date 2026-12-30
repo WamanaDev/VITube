@@ -16,7 +16,7 @@ body:
     id: versoes
     attributes:
       label: Versões
-      placeholder: VITube 0.6, ViceHook 0.38.0, Kerosene 0.15.5, Windows 11
+      placeholder: VITube 0.0.1, ViceHook 0.38.0, Kerosene 0.15.5, Windows 11
     validations:
       required: true
   - type: input
